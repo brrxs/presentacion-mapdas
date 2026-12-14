@@ -272,7 +272,6 @@ img { display: block; max-width: 100%; }
   .kpi-label { font-size: 11.5px; color: var(--color-neutral-700); text-transform: uppercase; letter-spacing: .04em; margin-top: 4px; }
   .bi-heading { font-size: 17px; font-weight: bold; padding: 16px 0 0; }
   .chart-block h4 { margin: 14px 0 6px; font-size: 13px; }
-  .heat-table td { text-align: center; font-variant-numeric: tabular-nums; }
 
   /* gráficos SVG de Dashboard/charts.js (portados de "moock ups/*liviano*") */
   .controls { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
@@ -5141,30 +5140,13 @@ document.querySelectorAll(&#x27;.js-plotly-plot&#x27;).forEach(function(gd) {
     <table class="dim-table"><thead><tr><th>Dimensión</th><th>Peso en el eje (%)</th></tr></thead>
       <tbody><tr><td>Trayectoria</td><td><div class="chg-cell"><div class="chg-bar-track"><div class="chg-bar" style="width:100.0%;background:#3881BC"></div></div><span class="chg-pct">21.1 %</span></div></td></tr><tr><td>Matrícula</td><td><div class="chg-cell"><div class="chg-bar-track"><div class="chg-bar" style="width:75.0%;background:#3881BC"></div></div><span class="chg-pct">15.8 %</span></div></td></tr><tr><td>Empleabilidad</td><td><div class="chg-cell"><div class="chg-bar-track"><div class="chg-bar" style="width:75.0%;background:#3881BC"></div></div><span class="chg-pct">15.8 %</span></div></td></tr><tr><td>JC</td><td><div class="chg-cell"><div class="chg-bar-track"><div class="chg-bar" style="width:75.0%;background:#3881BC"></div></div><span class="chg-pct">15.8 %</span></div></td></tr><tr><td>Selectividad</td><td><div class="chg-cell"><div class="chg-bar-track"><div class="chg-bar" style="width:50.0%;background:#3881BC"></div></div><span class="chg-pct">10.5 %</span></div></td></tr><tr><td>Tasa ocupación</td><td><div class="chg-cell"><div class="chg-bar-track"><div class="chg-bar" style="width:50.0%;background:#3881BC"></div></div><span class="chg-pct">10.5 %</span></div></td></tr><tr><td>Acreditación</td><td><div class="chg-cell"><div class="chg-bar-track"><div class="chg-bar" style="width:50.0%;background:#3881BC"></div></div><span class="chg-pct">10.5 %</span></div></td></tr></tbody></table>
       </div>
-      <div class="chart-block">
-        <h3>Similitud entre MAPDAs — composición del PCA</h3>
-        <p class="note">Cada MAPDA ajusta su propio PCA por separado, así que PC1/PC2 pueden
-          estar compuestos por dimensiones distintas en cada uno. Estas tablas comparan,
-          componente por componente, qué tan parecida es esa composición entre MAPDAs usando
-          |similitud coseno| entre los vectores de loadings: 1 = las mismas dimensiones
-          dominan el componente en las dos (misma dirección, salvo signo — el signo del
-          componente en sí es arbitrario); 0 = composiciones sin relación.</p>
-        
-    <h4>Similitud entre MAPDAs — composición de PC1</h4>
-    <div class="target-result"><table class="dim-table heat-table">
-      <thead><tr><th></th><th>Artes, humanidades y cultura</th><th>Ciencias, tecnología y calidad de vida</th><th>Ed., Sociedad y desarrollo humano</th><th>Salud y bienestar</th></tr></thead><tbody><tr><th>Artes, humanidades y cultura</th><td title="Artes, humanidades y cultura vs Artes, humanidades y cultura: 1.00" style="background:#fde725;color:#000">1.00</td><td title="Artes, humanidades y cultura vs Ciencias, tecnología y calidad de vida: 0.91" style="background:#c5e021;color:#000">0.91</td><td title="Artes, humanidades y cultura vs Ed., Sociedad y desarrollo humano: 0.83" style="background:#8ed645;color:#000">0.83</td><td title="Artes, humanidades y cultura vs Salud y bienestar: 0.77" style="background:#69cd5b;color:#000">0.77</td></tr><tr><th>Ciencias, tecnología y calidad de vida</th><td title="Ciencias, tecnología y calidad de vida vs Artes, humanidades y cultura: 0.91" style="background:#c5e021;color:#000">0.91</td><td title="Ciencias, tecnología y calidad de vida vs Ciencias, tecnología y calidad de vida: 1.00" style="background:#fde725;color:#000">1.00</td><td title="Ciencias, tecnología y calidad de vida vs Ed., Sociedad y desarrollo humano: 0.95" style="background:#dde318;color:#000">0.95</td><td title="Ciencias, tecnología y calidad de vida vs Salud y bienestar: 0.86" style="background:#a2da37;color:#000">0.86</td></tr><tr><th>Ed., Sociedad y desarrollo humano</th><td title="Ed., Sociedad y desarrollo humano vs Artes, humanidades y cultura: 0.83" style="background:#8ed645;color:#000">0.83</td><td title="Ed., Sociedad y desarrollo humano vs Ciencias, tecnología y calidad de vida: 0.95" style="background:#dde318;color:#000">0.95</td><td title="Ed., Sociedad y desarrollo humano vs Ed., Sociedad y desarrollo humano: 1.00" style="background:#fde725;color:#000">1.00</td><td title="Ed., Sociedad y desarrollo humano vs Salud y bienestar: 0.80" style="background:#77d153;color:#000">0.80</td></tr><tr><th>Salud y bienestar</th><td title="Salud y bienestar vs Artes, humanidades y cultura: 0.77" style="background:#69cd5b;color:#000">0.77</td><td title="Salud y bienestar vs Ciencias, tecnología y calidad de vida: 0.86" style="background:#a2da37;color:#000">0.86</td><td title="Salud y bienestar vs Ed., Sociedad y desarrollo humano: 0.80" style="background:#77d153;color:#000">0.80</td><td title="Salud y bienestar vs Salud y bienestar: 1.00" style="background:#fde725;color:#000">1.00</td></tr></tbody></table></div>
-    <h4>Similitud entre MAPDAs — composición de PC2</h4>
-    <div class="target-result"><table class="dim-table heat-table">
-      <thead><tr><th></th><th>Artes, humanidades y cultura</th><th>Ciencias, tecnología y calidad de vida</th><th>Ed., Sociedad y desarrollo humano</th><th>Salud y bienestar</th></tr></thead><tbody><tr><th>Artes, humanidades y cultura</th><td title="Artes, humanidades y cultura vs Artes, humanidades y cultura: 1.00" style="background:#fde725;color:#000">1.00</td><td title="Artes, humanidades y cultura vs Ciencias, tecnología y calidad de vida: 0.66" style="background:#34b679;color:#000">0.66</td><td title="Artes, humanidades y cultura vs Ed., Sociedad y desarrollo humano: 0.14" style="background:#46327e;color:#fff">0.14</td><td title="Artes, humanidades y cultura vs Salud y bienestar: 0.56" style="background:#1f9f88;color:#fff">0.56</td></tr><tr><th>Ciencias, tecnología y calidad de vida</th><td title="Ciencias, tecnología y calidad de vida vs Artes, humanidades y cultura: 0.66" style="background:#34b679;color:#000">0.66</td><td title="Ciencias, tecnología y calidad de vida vs Ciencias, tecnología y calidad de vida: 1.00" style="background:#fde725;color:#000">1.00</td><td title="Ciencias, tecnología y calidad de vida vs Ed., Sociedad y desarrollo humano: 0.54" style="background:#1f998a;color:#fff">0.54</td><td title="Ciencias, tecnología y calidad de vida vs Salud y bienestar: 0.02" style="background:#46085c;color:#fff">0.02</td></tr><tr><th>Ed., Sociedad y desarrollo humano</th><td title="Ed., Sociedad y desarrollo humano vs Artes, humanidades y cultura: 0.14" style="background:#46327e;color:#fff">0.14</td><td title="Ed., Sociedad y desarrollo humano vs Ciencias, tecnología y calidad de vida: 0.54" style="background:#1f998a;color:#fff">0.54</td><td title="Ed., Sociedad y desarrollo humano vs Ed., Sociedad y desarrollo humano: 1.00" style="background:#fde725;color:#000">1.00</td><td title="Ed., Sociedad y desarrollo humano vs Salud y bienestar: 0.43" style="background:#277e8e;color:#fff">0.43</td></tr><tr><th>Salud y bienestar</th><td title="Salud y bienestar vs Artes, humanidades y cultura: 0.56" style="background:#1f9f88;color:#fff">0.56</td><td title="Salud y bienestar vs Ciencias, tecnología y calidad de vida: 0.02" style="background:#46085c;color:#fff">0.02</td><td title="Salud y bienestar vs Ed., Sociedad y desarrollo humano: 0.43" style="background:#277e8e;color:#fff">0.43</td><td title="Salud y bienestar vs Salud y bienestar: 1.00" style="background:#fde725;color:#000">1.00</td></tr></tbody></table></div>
-      </div>
     </div>
     <div class="tab-content" id="tab-decisiones">
       <div class="chart-block">
         <h3 id="por-que-porcentajes-por-dimension-y-no-un-solo-puntaje">Por qué porcentajes por dimensión, y no un solo puntaje</h3>
-<p>Cada APDA (área del conocimiento) se evalúa con varios porcentajes por dimensión, no con un solo índice combinado. Es una decisión deliberada.</p>
-<p><strong>El problema con un solo número:</strong> cada APDA agrupa carreras muy distintas entre sí — en duración, en empleabilidad esperada, en costo, en cómo se acredita. Forzar toda esa diversidad a un solo puntaje esconde justamente las diferencias que importan: dos instituciones pueden llegar al mismo número combinado por caminos opuestos, uno fuerte y otro débil.</p>
-<p><strong>La alternativa:</strong> mostrar cada dimensión por separado, como porcentaje. Así se ve en qué es fuerte una institución y en qué no, dimensión por dimensión, en vez de un promedio que las mezcla todas.</p>
-<p>Este archivo es editable. El texto de esta pestaña se puede cambiar en cualquier momento sin tocar el código.</p>
+<p>Las subdimiensiones que componen cada eje presentan ponderaciones difierentes, fundamentado en relación al número de variables entre otras razones.</p>
+<p><strong>Interpretación de los resltados por MAPDA:</strong> cada MAPDA experientna varibailidad interna en relación a la diversidad de áreas del conocimiento que la componen. Su interperatación ofrece una mirada en relación a si misma. </p>
+<p> Los datos dan cuenta de los desempeños por dimensión, dando cuenta de las fortalezas de cada institución de manera desagregada.</p>
       </div>
     </div>
     <div class="tab-content" id="tab-apda_Artes,_humanidades_y_cultura">
@@ -5939,7 +5921,8 @@ function mapChart(root, D) {
           (en desviaciones estándar respecto a su dispersión dentro de ${D.groupThis}) que llevaría a UFT ahí. Se muestran
           las variables que más deben ajustarse dentro de esa ruta — las de cambio despreciable quedan fuera. Aproximación
           lineal local: supone fijas las estadísticas de normalización del resto de las instituciones. Las variables de
-          planta académica constantes a nivel institucional (% JCE, % académicos 39+ h, JCE por estudiante) se mantienen fijas.</p>
+          planta académica constantes a nivel institucional (% JCE, % académicos 39+ h, JCE por estudiante) se mantienen fijas.
+          Doble click para quitar la selección.</p>
       </div>
     </div>`;
   const $ = s => root.querySelector(s);
@@ -6100,11 +6083,23 @@ function mapChart(root, D) {
     showTip(tip, plot, px, py, p.hover, p.color);
   });
   plot.addEventListener('mouseleave', () => { tip.style.display = 'none'; if (st.hover) { st.hover = null; renderSVG(); } });
+  // Click fija el objetivo; doble click lo quita. La espera evita que el primer
+  // click de un doble click abra el drawer (y mueva el mapa) antes de cerrarlo.
+  let clickTimer = null;
   plot.addEventListener('click', e => {
     const [px, py] = localXY(plot, e), G = geom();
     if (st.view !== 'interactivo' || st.stale || !D.solve || !G.inside(px, py)) return;
     const t = [Math.min(Math.max(G.ix(px), 0), 100), Math.min(Math.max(G.iy(py), 0), 100)];
-    st.target = t; st.rows = solveTarget(t[0], t[1]); st.drawer = true;
+    clearTimeout(clickTimer);
+    clickTimer = setTimeout(() => {
+      st.target = t; st.rows = solveTarget(t[0], t[1]); st.drawer = true;
+      render();
+    }, 250);
+  });
+  plot.addEventListener('dblclick', () => {
+    clearTimeout(clickTimer);
+    if (st.view !== 'interactivo' || !st.target) return;
+    st.target = null; st.rows = []; st.drawer = false;
     render();
   });
   $('.drawer-tab').onclick = () => { st.drawer = !st.drawer; renderDrawer(); };
