@@ -3881,18 +3881,17 @@ function showPage() {
 window.addEventListener('hashchange', showPage);
 showPage();
 </script>
-<script data-goatcounter="https://brrxsn.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
 <script>
 // Visitas anónimas (GoatCounter): dashboards, clics, figuras, detalle apuntado, filtros y tiempo.
 (() => {
-  const send = (path, event = true) => window.goatcounter?.count?.({ path, event });
+  window.goatcounter = { no_onload: true }; // las páginas vistas se envían abajo, una por sección
+  const send = path => window.goatcounter.count?.({ path, event: true, no_session: /· (click|filtro) ·/.test(path) });
   const seen = new Set();
   const once = path => { if (!seen.has(path)) { seen.add(path); send(path); } };
-  const dash = () => ({ '#dashboard': 'Macro Áreas', '#posicionamiento': 'Institucional' })[location.hash] || 'Inicio';
+  const dash = () => ({ '#dashboard': 'MAPDAs', '#posicionamiento': 'Institucional' })[location.hash] || 'Inicio';
   const text = el => el?.textContent.trim().replace(/\s+/g, ' ') || '';
-  const where = doc => [dash(), ...[...doc.querySelectorAll('.tabs .tab-btn.active, [onclick^="showSubTab"].active')]
-    .filter(b => b.offsetParent).map(text)].join(' / ');
+  const where = doc => [...[...doc.querySelectorAll('.tabs .tab-btn.active, [onclick^="showSubTab"].active')]
+    .filter(b => b.offsetParent).map(text)].join(' / ') || 'General';
   const figure = (doc, el) => {
     const fig = el.closest('.plot-wrap,.chart-block');
     const h = fig && (fig.querySelector('h3,h4')
@@ -3911,20 +3910,20 @@ showPage();
       const el = e.target.closest('a,button');
       // se lee antes de que el clic redibuje la figura
       const f = figure(doc, e.target), detail = !el && f && pointed(f.fig);
-      if (detail) send(`click · ${where(doc)} · ${f.name} · ${detail}`);
+      if (detail) send(`${dash()} · click · ${where(doc)} · ${f.name} · ${detail}`);
       // setTimeout: leer la pestaña activa después de que el clic la cambie
-      if (el) setTimeout(() => send(['click', where(doc), f?.name, text(el) || el.title].filter(Boolean).join(' · ')));
+      if (el) setTimeout(() => send([dash(), 'click', where(doc), f?.name, text(el) || el.title].filter(Boolean).join(' · ')));
     }, true);
     doc.addEventListener('pointerdown', e => {
       const f = !e.target.closest('a,button,label') && figure(doc, e.target);
-      if (f) once(`figura · ${where(doc)} · ${f.name}`);
+      if (f) once(`${dash()} · figura · ${where(doc)} · ${f.name}`);
     }, true);
     doc.addEventListener('mousemove', e => {
       clearTimeout(timer);
       const f = figure(doc, e.target);
       if (f) timer = setTimeout(() => {
         const detail = pointed(f.fig);
-        if (detail) once(`detalle · ${where(doc)} · ${f.name} · ${detail}`);
+        if (detail) once(`${dash()} · detalle · ${where(doc)} · ${f.name} · ${detail}`);
       }, 800);
     }, true);
     doc.addEventListener('change', e => {
@@ -3933,7 +3932,7 @@ showPage();
         || (el.dataset.dim ? `Peso ${el.dataset.axis.toUpperCase()} ${el.dataset.dim}` : 'Opción');
       const value = el.type === 'radio' || el.type === 'checkbox'
         ? text(el.closest('label') || el.parentElement) : el.selectedOptions?.[0]?.text || el.value;
-      send(['filtro', where(doc), figure(doc, el)?.name, `${name} = ${value}`].filter(Boolean).join(' · '));
+      send([dash(), 'filtro', where(doc), figure(doc, el)?.name, `${name} = ${value}`].filter(Boolean).join(' · '));
     }, true);
   };
   track(document);
@@ -3946,15 +3945,23 @@ showPage();
     if (!start) return;
     const s = (Date.now() - start) / 1000;
     start = 0;
-    send(`tiempo · ${current} · ${s < 10 ? '<10 s' : s < 60 ? '10–60 s' : s < 300 ? '1–5 min' : '>5 min'}`);
+    send(`${current} · tiempo · ${s < 10 ? '<10 s' : s < 60 ? '10–60 s' : s < 300 ? '1–5 min' : '>5 min'}`);
   };
   document.addEventListener('visibilitychange', () => { if (document.hidden) spent(); else start = Date.now(); });
   addEventListener('hashchange', () => {
     spent();
     current = dash(); start = Date.now();
-    send(location.pathname + location.hash, false);
+    pageview();
   });
+  function pageview() {
+    const [path, title] = { MAPDAs: ['/mapdas', 'Mapa MAPDAs'], Institucional: ['/institucional', 'Mapa Institucional'] }[dash()]
+      || ['/inicio', 'Inicio'];
+    window.goatcounter.count?.({ path, title });
+  }
+  addEventListener('load', pageview); // para entonces count.js (async) ya cargó
 })();
 </script>
+<script data-goatcounter="https://brrxsn.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
